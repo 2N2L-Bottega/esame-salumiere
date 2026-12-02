@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Esame del Macellaio · Italienisch Test für Kilian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff5e6; --ink:#1d1a17; --red:#e2382b; --green:#138a4a; --pink:#f6a6a0;
+    --salami:#b9312b; --fat:#fde3d8; --yellow:#ffc617; --card:#ffffff; --muted:#6d655c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;
+    background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.06) 1px,transparent 0);background-size:22px 22px}
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","DM Sans",sans-serif}
+  .flag{height:10px;background:linear-gradient(90deg,var(--green) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+
+  /* Progress */
+  .progress{position:sticky;top:0;z-index:20;background:rgba(255,245,230,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+  .progress .bar{height:8px;background:#eadfcf}
+  .progress .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--salami) 12px 24px);transition:width .3s}
+  .progress .txt{font-size:14px;font-weight:700;padding:6px 18px;display:flex;justify-content:space-between;max-width:860px;margin:0 auto}
+
+  /* Hero */
+  header.hero{position:relative;padding:48px 0 26px;text-align:left}
+  .kicker{display:inline-block;background:var(--ink);color:var(--cream);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+  h1{font-size:clamp(44px,9vw,92px);line-height:.92;margin:16px 0 10px;font-weight:800;letter-spacing:-.03em}
+  h1 .red{color:var(--red)} h1 .green{color:var(--green)}
+  .sub{font-size:19px;max-width:560px;color:var(--muted)}
+  .sub b{color:var(--ink)}
+  .sticker{position:absolute;right:0;top:40px;width:150px;height:150px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);
+    display:grid;place-items:center;text-align:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;line-height:1.05;
+    transform:rotate(12deg);box-shadow:5px 5px 0 var(--ink);animation:wobble 3.5s ease-in-out infinite}
+  .sticker span{font-size:42px;display:block}
+  @keyframes wobble{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg) scale(1.04)}}
+  .sausages{margin:26px 0 4px;width:100%;height:70px}
+  @media(max-width:640px){.sticker{position:relative;top:0;margin:18px 0 0 auto;width:120px;height:120px;font-size:16px}.sticker span{font-size:32px}}
+
+  .rules{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px 22px;box-shadow:6px 6px 0 var(--ink);margin:14px 0 40px}
+  .rules h3{margin:0 0 6px;font-size:22px}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .gluehwein-teaser{display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff0ee;border:2px dashed var(--red);border-radius:12px;padding:10px 14px;font-weight:700}
+  .gluehwein-teaser .mug{font-size:34px}
+
+  /* Sections */
+  section.part{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:26px 22px 14px;margin:0 0 34px;box-shadow:6px 6px 0 var(--ink);position:relative}
+  .tag{position:absolute;top:-18px;left:18px;background:var(--red);color:#fff;font-family:"Bricolage Grotesque";font-weight:800;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;transform:rotate(-3deg);font-size:15px}
+  .part.g .tag{background:var(--green)} .part.y .tag{background:var(--yellow);color:var(--ink)} .part.p .tag{background:var(--pink);color:var(--ink)}
+  .part h2{font-size:32px;margin:8px 0 2px;letter-spacing:-.02em;line-height:1.05}
+  .part .hint{color:var(--muted);margin:0 0 16px}
+  .q{padding:14px 0;border-top:1.5px dashed #ddd2c2}
+  .q:first-of-type{border-top:none}
+  .q .qt{font-weight:700;margin-bottom:8px}
+  .q .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:13px;margin-right:8px;vertical-align:1px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0}
+  .opt label{display:block;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;background:#fffaf3;transition:transform .1s,background .15s;font-weight:500}
+  .opt label:hover{transform:translateY(-2px);background:#fff}
+  .opt input:checked+label{background:var(--ink);color:var(--cream)}
+  .opt input:focus-visible+label{outline:3px solid var(--yellow);outline-offset:2px}
+  .opt.right label{background:var(--green)!important;color:#fff!important;border-color:var(--green)}
+  .opt.wrong label{background:var(--red)!important;color:#fff!important;border-color:var(--red);text-decoration:line-through}
+  input[type=text],select{font:inherit;font-weight:700;border:none;border-bottom:3px solid var(--ink);background:#fff3df;padding:4px 8px;border-radius:6px 6px 0 0;min-width:120px;color:var(--ink)}
+  input[type=text]:focus,select:focus{outline:none;background:#ffe6b8;border-color:var(--red)}
+  input.right,select.right{background:#d7f3e2;border-color:var(--green)}
+  input.wrong,select.wrong{background:#ffd9d4;border-color:var(--red)}
+  .fb{font-size:14px;font-weight:700;margin-top:6px;display:none}
+  .fb.show{display:block}
+  .fb.ok{color:var(--green)} .fb.no{color:var(--red)}
+  .verb{display:inline-block;background:var(--yellow);border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;font-size:14px;margin-left:4px}
+  .vocab{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;align-items:center}
+  .vocab .de{font-weight:700}
+  .vocab .de small{display:block;color:var(--muted);font-weight:500}
+  @media(max-width:560px){.vocab{grid-template-columns:1fr}.vocab .de{margin-top:8px}}
+
+  /* Listening */
+  .player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#f3efe8;border-radius:16px;padding:14px;margin-bottom:10px;border:2px solid var(--ink)}
+  .btn{font:inherit;font-weight:800;font-family:"Bricolage Grotesque";border:2px solid var(--ink);background:var(--yellow);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.red{background:var(--red);color:#fff} .btn.green{background:var(--green);color:#fff} .btn.ghost{background:#fff}
+  .speed{font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center}
+  .eq{display:flex;gap:3px;height:22px;align-items:flex-end}
+  .eq i{width:4px;background:var(--red);height:4px;border-radius:2px}
+  .eq.on i{animation:eq .6s ease-in-out infinite alternate}
+  .eq.on i:nth-child(2){animation-delay:.15s}.eq.on i:nth-child(3){animation-delay:.3s}.eq.on i:nth-child(4){animation-delay:.45s}
+  @keyframes eq{to{height:22px}}
+  .transcript{display:none;background:#fffaf3;border-left:5px solid var(--green);padding:10px 14px;border-radius:8px;margin:8px 0 12px;font-size:15px}
+  .transcript.show{display:block}
+  .transcript p{margin:4px 0}
+  .noaudio{display:none;color:var(--red);font-weight:700;font-size:14px}
+
+  /* Music */
+  .jukebox{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--cream);border-radius:16px;padding:16px;margin-bottom:12px}
+  .vinyl{width:74px;height:74px;flex:none;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#111 2px 4px);position:relative;animation:spin 3s linear infinite}
+  .vinyl:after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--red);border:3px solid var(--yellow)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .jukebox a{color:var(--yellow);font-weight:700}
+
+  /* Submit + result */
+  .submit{text-align:center;margin:40px 0}
+  .submit .btn{font-size:24px;padding:16px 34px}
+  #result{display:none;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:30px 22px;box-shadow:8px 8px 0 var(--ink);text-align:center;position:relative;overflow:hidden}
+  #result.show{display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.8);opacity:0}}
+  .grade{font-family:"Bricolage Grotesque";font-weight:800;font-size:150px;line-height:1;margin:6px 0;color:var(--red);text-shadow:5px 5px 0 var(--ink)}
+  .grade.good{color:var(--green)}
+  .verdict{font-family:"Bricolage Grotesque";font-size:28px;font-weight:800;margin:4px 0 6px}
+  .breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:20px 0;text-align:left}
+  .breakdown div{background:#f3efe8;border-radius:12px;padding:10px 12px;font-size:14px}
+  .breakdown b{display:block;font-size:20px;font-family:"Bricolage Grotesque"}
+  .coupon{display:none;margin:22px auto 8px;max-width:480px;background:#fff0ee;border:3px dashed var(--red);border-radius:18px;padding:18px;position:relative}
+  .coupon.show{display:block}
+  .coupon .mug{font-size:70px;animation:wobble 2s ease-in-out infinite}
+  .coupon h3{font-size:30px;margin:4px 0;color:var(--red)}
+  .coupon .code{display:inline-block;margin-top:8px;font-family:monospace;font-size:15px;background:var(--ink);color:var(--yellow);padding:6px 12px;border-radius:8px}
+  .scale{font-size:13px;color:var(--muted);margin-top:16px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="flag"></div>
+<div class="progress"><div class="bar"><div class="fill" id="pfill"></div></div><div class="txt"><span>🍖 Fortschritt</span><span id="ptxt">0 / 0</span></div></div>
+
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">Esame d'italiano · Livello A1</span>
+  <h1>L'Esame<br>del <span class="red">Macel</span><span class="green">laio</span></h1>
+  <p class="sub">Italienisch Test für <b>Kilian Nagel</b>, Metzger mit Herz und Hackbeil.<br>Prüfer: <b>Il Professore Marco</b></p>
+  <div class="sticker"><div><span>🐷</span>IN BOCCA<br>AL LUPO!</div></div>
+  <svg class="sausages" viewBox="0 0 800 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M0 35 Q 400 70 800 35" stroke="#1d1a17" stroke-width="2" fill="none"/>
+    <g id="s">
+      <rect x="10" y="18" width="120" height="38" rx="19" fill="#b9312b" stroke="#1d1a17" stroke-width="3"/>
+      <circle cx="40" cy="32" r="4" fill="#fde3d8"/><circle cx="70" cy="42" r="3" fill="#fde3d8"/><circle cx="100" cy="30" r="4" fill="#fde3d8"/><circle cx="58" cy="28" r="2.5" fill="#fde3d8"/><circle cx="112" cy="44" r="2.5" fill="#fde3d8"/>
+    </g>
+    <use href="#s" x="150" y="8"/><use href="#s" x="300" y="12"/><use href="#s" x="450" y="10"/><use href="#s" x="600" y="2"/>
+    <g transform="translate(745,8)"><circle cx="25" cy="27" r="24" fill="#b9312b" stroke="#1d1a17" stroke-width="3"/><circle cx="16" cy="20" r="4" fill="#fde3d8"/><circle cx="32" cy="34" r="5" fill="#fde3d8"/><circle cx="30" cy="16" r="3" fill="#fde3d8"/><circle cx="14" cy="36" r="3" fill="#fde3d8"/></g>
+  </svg>
+</header>
+
+<div class="rules">
+  <h3>Le regole 📜</h3>
+  <ul>
+    <li>Sechs Teile: Multiple Choice, Konjugation, Vokabeln aus der Macelleria, Ristorante, Hörverstehen und ein musikalischer Bonus.</li>
+    <li>Akzente sind nicht Pflicht: <i>e</i> statt <i>è</i> wird beim Eintippen akzeptiert.</li>
+    <li>Am Ende gibt es eine echte Schulnote. Du kannst den Test beliebig oft wiederholen.</li>
+  </ul>
+  <div class="gluehwein-teaser"><span class="mug">🍷</span><span>Bei Note 1 oder 2 spendiert dir Marco einen Glühwein. Promesso!</span></div>
+</div>
+
+<main id="exam"></main>
+
+<div class="submit"><button class="btn red" id="submitBtn">Consegna l'esame! ✋</button></div>
+
+<div id="result">
+  <div class="kicker">Il risultato</div>
+  <div class="grade" id="gradeNum">1</div>
+  <div class="verdict" id="verdict"></div>
+  <div id="points"></div>
+  <div class="breakdown" id="breakdown"></div>
+  <div class="coupon" id="coupon">
+    <div class="mug">🍷</div>
+    <h3>Buono per un Glühwein!</h3>
+    <div>Gültig für <b>Kilian Nagel</b> · offerto da Marco, il Professore.<br>Einzulösen am nächsten Weihnachtsmarkt. Salute!</div>
+    <div class="code" id="code"></div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn ghost" id="reviewBtn">Fehler ansehen 🔍</button>
+    <button class="btn green" id="againBtn">Ancora una volta! 🔁</button>
+  </div>
+  <div class="scale">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6</div>
+</div>
+
+<footer>Fatto con amore, sale e pepe a Schwäbisch Gmünd · 2N2L</footer>
+</div>
+
+<script>
+/* ===================== DATEN ===================== */
+const SECTIONS = [
+ { id:"mc", tag:"Parte 1", cls:"", title:"Scelta multipla 🎯", hint:"Eine Antwort ist richtig. Nur eine. Wie beim Salami schneiden: präzise!",
+   items:[
+    {t:"mc", q:"Io ___ Kilian, il macellaio.", a:"sono", o:["sono","sei","è","siamo"]},
+    {t:"mc", q:"Tu ___ fame? Ho una salsiccia per te!", a:"hai", o:["hai","ho","ha","abbiamo"]},
+    {t:"mc", q:"Noi ___ in Italia d'estate.", a:"andiamo", o:["andiamo","andate","vanno","vado"]},
+    {t:"mc", q:"Loro ___ il salame con il pane.", a:"mangiano", o:["mangiano","mangia","mangiamo","mangi"]},
+    {t:"mc", q:"La signora ___ (volere) un etto di mortadella.", a:"vuole", o:["vuole","voglio","vuoi","vogliono"]},
+    {t:"mc", q:"Was bedeutet: „Quanto costa la mortadella?“", a:"Wie viel kostet die Mortadella?", o:["Wie viel kostet die Mortadella?","Wo ist die Mortadella?","Wie schmeckt die Mortadella?","Wer hat die Mortadella gegessen?"]},
+    {t:"mc", q:"„Un etto“ sind wie viel Gramm?", a:"100 g", o:["100 g","10 g","250 g","1000 g"]},
+    {t:"mc", q:"Ein Freund fragt: „Come stai?“ Was antwortest du?", a:"Bene, grazie! E tu?", o:["Bene, grazie! E tu?","Ho trentacinque anni.","Mi chiamo Kilian.","Sono le tre."]},
+ ]},
+ { id:"conj", tag:"Parte 2", cls:"g", title:"Coniuga! 🔪", hint:"Trag die richtige Verbform ein. Das Verb im Infinitiv steht im gelben Kästchen.",
+   items:[
+    {t:"in", q:"Io ___ italiano con Marco.", v:"parlare", a:["parlo"]},
+    {t:"in", q:"Voi ___ troppo durante la lezione!", v:"parlare", a:["parlate"]},
+    {t:"in", q:"Il macellaio ___ la salsiccia fresca.", v:"vendere", a:["vende"]},
+    {t:"in", q:"Noi ___ un prosciutto buonissimo.", v:"vendere", a:["vendiamo"]},
+    {t:"in", q:"Tu ___ dopo pranzo?", v:"dormire", a:["dormi"]},
+    {t:"in", q:"I maiali ___ nel fango.", v:"dormire", a:["dormono"]},
+    {t:"in", q:"Voi ___ di Schwäbisch Gmünd?", v:"essere", a:["siete"]},
+    {t:"in", q:"Le salsicce ___ pronte.", v:"essere", a:["sono"]},
+    {t:"in", q:"Lei ___ un coltello molto grande.", v:"avere", a:["ha"]},
+    {t:"in", q:"Noi ___ sete, andiamo al bar!", v:"avere", a:["abbiamo"]},
+ ]},
+ { id:"voc", tag:"Parte 3", cls:"p", title:"In macelleria 🥩", hint:"Ordne jedem deutschen Begriff das italienische Wort zu. Kilian, das ist dein Heimspiel!",
+   items:[
+    {t:"sel", de:"Bratwurst", a:"la salsiccia"},
+    {t:"sel", de:"roher Schinken", a:"il prosciutto crudo"},
+    {t:"sel", de:"Hackfleisch", a:"il macinato"},
+    {t:"sel", de:"Rindfleisch", a:"il manzo"},
+    {t:"sel", de:"Schweinefleisch", a:"il maiale"},
+    {t:"sel", de:"Kalbfleisch", a:"il vitello"},
+    {t:"sel", de:"Bauchspeck", a:"la pancetta"},
+    {t:"sel", de:"Hähnchen", a:"il pollo"},
+    {t:"sel", de:"Messer", a:"il coltello"},
+    {t:"sel", de:"der Metzger", a:"il macellaio"},
+ ]},
+ { id:"rist", tag:"Parte 4", cls:"y", title:"Al ristorante 🍝", hint:"Diesmal bist du der Gast. Bestellen, plaudern, bezahlen.",
+   items:[
+    {t:"mc", q:"Der Kellner fragt: „Cosa Le porto ancora?“ Was will er wissen?", a:"Was darf ich Ihnen noch bringen?", o:["Was darf ich Ihnen noch bringen?","Wann gehen Sie nach Hause?","Wo ist Ihr Auto?","Wie heißen Sie?"]},
+    {t:"mc", q:"„Ich hätte gerne die Rechnung, bitte.“", a:"Vorrei il conto, per favore.", o:["Vorrei il conto, per favore.","Vorrei la conta, per favore.","Voglio il conte, grazie.","Ho il conto, prego."]},
+    {t:"mc", q:"„Posso vedere il menù?“ heißt…", a:"Kann ich die Speisekarte sehen?", o:["Kann ich die Speisekarte sehen?","Kann ich das Menü kochen?","Darf ich den Koch sehen?","Kann ich bezahlen?"]},
+    {t:"mc", q:"Der Kellner fragt: „Tutto bene?“ Die beste Antwort:", a:"Sì, tutto buonissimo, grazie!", o:["Sì, tutto buonissimo, grazie!","No, sono di Stoccarda.","Sì, ho due fratelli.","Buonanotte, signora!"]},
+    {t:"mc", q:"Formell gefragt: „Come sta, signor Nagel?“", a:"Sto bene, grazie. E Lei?", o:["Sto bene, grazie. E Lei?","Sta bene, grazie. E tu?","Stai bene. Ciao!","Sono bene, grazie."]},
+    {t:"mc", q:"Anstoßen auf Italienisch:", a:"Cin cin!", o:["Cin cin!","Ciao ciao!","Basta!","Pronto!"]},
+    {t:"in", q:"Vorrei ___ tavolo per due, per favore.", v:"Artikel", a:["un"]},
+    {t:"in", q:"Quanto ___ il tiramisù?", v:"costare", a:["costa"]},
+ ]},
+ { id:"ascolto", tag:"Parte 5", cls:"g", title:"Ascolta! 🎧", hint:"Drück auf Play, hör gut zu und beantworte die Fragen. Du darfst so oft hören, wie du willst. Tipp: Lautsprecher an!",
+   dialogs:[
+    { title:"Dialogo 1 · In macelleria", lines:[
+        ["M","Buongiorno! Cosa desidera?"],
+        ["C","Buongiorno! Vorrei due etti di prosciutto crudo e quattro salsicce, per favore."],
+        ["M","Ecco qui. Altro?"],
+        ["C","Sì, anche un pezzo di parmigiano. Quanto costa tutto?"],
+        ["M","Sono diciotto euro e cinquanta."],
+        ["C","Ecco a Lei. Grazie e buona giornata!"]],
+      qs:[
+        {t:"mc", q:"Wie viel Schinken kauft die Kundin?", a:"200 g", o:["200 g","100 g","2 kg","400 g"]},
+        {t:"mc", q:"Wie viele Würste?", a:"vier", o:["vier","zwei","acht","keine"]},
+        {t:"mc", q:"Was kostet alles zusammen?", a:"18,50 €", o:["18,50 €","8,50 €","15,80 €","80,50 €"]},
+      ]},
+    { title:"Dialogo 2 · Al ristorante", lines:[
+        ["M","Buonasera! Siete in due?"],
+        ["C","No, siamo in tre. Abbiamo una prenotazione alle otto, a nome Nagel."],
+        ["M","Perfetto, prego. Cosa vi porto da bere?"],
+        ["C","Una bottiglia di vino rosso e un'acqua frizzante, per favore."],
+        ["M","Benissimo. Oggi come primo abbiamo le lasagne della nonna."],
+        ["C","Allora tre lasagne! E dopo, il conto per favore."]],
+      qs:[
+        {t:"mc", q:"Wie viele Personen kommen?", a:"drei", o:["drei","zwei","vier","acht"]},
+        {t:"mc", q:"Für wann ist reserviert?", a:"20 Uhr", o:["20 Uhr","8 Uhr morgens","18 Uhr","21 Uhr"]},
+        {t:"mc", q:"Was trinken sie?", a:"Rotwein und Sprudelwasser", o:["Rotwein und Sprudelwasser","Weißwein und stilles Wasser","Bier und Cola","Glühwein"]},
+      ]},
+   ]},
+ { id:"musica", tag:"Bonus", cls:"p", title:"Musica, maestro! 🎤", hint:"Ein bisschen Kultur zum Schluss. Hör dir den Song an und beantworte die Fragen.",
+   jukebox:true,
+   items:[
+    {t:"mc", q:"Wer singt „I maschi“ (1987)?", a:"Gianna Nannini", o:["Gianna Nannini","Laura Pausini","Eros Ramazzotti","Adriano Celentano"]},
+    {t:"mc", q:"„I maschi“ heißt auf Deutsch…", a:"die Männer", o:["die Männer","die Masken","die Maschinen","die Metzger"]},
+    {t:"mc", q:"„Innamorato“ bedeutet…", a:"verliebt", o:["verliebt","müde","hungrig","verärgert"]},
+ ]},
+];
+
+/* ===================== HILFSFUNKTIONEN ===================== */
+const $ = s => document.querySelector(s);
+const shuffle = a => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’`´]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;]+$/,"");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let Q = []; // flache Liste aller Fragen {sec, item, id}
+let graded = false;
+
+/* ===================== RENDERN ===================== */
+function renderItem(item, id, n){
+  if(item.t==="mc"){
+    const opts = shuffle(item.o).map((o,i)=>`<div class="opt"><input type="radio" name="${id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${esc(o)}</label></div>`).join("");
+    return `<div class="q" data-id="${id}"><div class="qt"><span class="num">${n}</span>${esc(item.q)}</div><div class="opts">${opts}</div><div class="fb"></div></div>`;
+  }
+  if(item.t==="in"){
+    const field = `<input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">`;
+    const q = esc(item.q).replace("___", field);
+    return `<div class="q" data-id="${id}"><div class="qt" style="font-weight:500"><span class="num">${n}</span>${q} <span class="verb">${esc(item.v)}</span></div><div class="fb"></div></div>`;
+  }
+}
+
+function render(){
+  const root = $("#exam"); root.innerHTML = ""; Q = [];
+  SECTIONS.forEach(sec=>{
+    let html = `<section class="part ${sec.cls}" id="sec_${sec.id}"><span class="tag">${sec.tag}</span><h2>${sec.title}</h2><p class="hint">${sec.hint}</p>`;
+    let n = 0;
+    if(sec.jukebox){
+      html += `<div class="jukebox"><div class="vinyl"></div><div><b class="display" style="font-size:20px">Gianna Nannini · I maschi</b><br>Rockhymne von 1987. Eine Liebeserklärung an die Männer, frech und ironisch.<br><a href="https://www.youtube.com/results?search_query=Gianna+Nannini+I+maschi" target="_blank" rel="noopener">▶ Auf YouTube anhören</a></div></div>`;
+    }
+    if(sec.items && !sec.dialogs){
+      if(sec.id==="voc"){
+        const pool = shuffle(sec.items.map(i=>i.a));
+        html += `<div class="vocab">`;
+        sec.items.forEach((it,k)=>{
+          const id = `${sec.id}_${k}`; Q.push({sec:sec.id, item:it, id});
+          html += `<div class="de">🇩🇪 ${esc(it.de)}</div><div class="q" data-id="${id}" style="border:none;padding:0"><select id="${id}"><option value="">scegli…</option>${pool.map(p=>`<option>${esc(p)}</option>`).join("")}</select><div class="fb"></div></div>`;
+        });
+        html += `</div>`;
+      } else {
+        sec.items.forEach((it,k)=>{ const id=`${sec.id}_${k}`; Q.push({sec:sec.id,item:it,id}); html += renderItem(it,id,++n); });
+      }
+    }
+    if(sec.dialogs){
+      sec.dialogs.forEach((d,di)=>{
+        html += `<h3 style="margin:18px 0 8px">${d.title}</h3>
+        <div class="player"><button class="btn red" data-play="${di}">▶ Ascolta</button><button class="btn ghost" data-stop="1">■ Stop</button>
+        <label class="speed">Tempo <select data-rate="${di}" style="min-width:auto"><option value="0.75">lento 🐢</option><option value="0.9" selected>normale</option><option value="1.05">veloce 🐇</option></select></label>
+        <div class="eq" id="eq_${di}"><i></i><i></i><i></i><i></i></div><button class="btn ghost" data-text="${di}" style="font-size:14px;padding:6px 12px">Kein Ton? Text lesen 🙈</button><span class="noaudio"></span></div>
+        <div class="transcript" id="tr_${di}">${d.lines.map(l=>`<p><b>${l[0]==="M"?(di===0?"Macellaio":"Cameriere"):"Cliente"}:</b> ${esc(l[1])}</p>`).join("")}</div>`;
+        d.qs.forEach((it,k)=>{ const id=`asc_${di}_${k}`; Q.push({sec:sec.id,item:it,id}); html += renderItem(it,id,++n); });
+      });
+    }
+    html += `</section>`;
+    root.insertAdjacentHTML("beforeend", html);
+  });
+  root.addEventListener("input", updateProgress);
+  root.addEventListener("change", updateProgress);
+  updateProgress();
+}
+
+/* ===================== FORTSCHRITT ===================== */
+function answerOf(q){
+  if(q.item.t==="mc"){ const c=document.querySelector(`input[name="${q.id}"]:checked`); return c?c.value:""; }
+  const el = document.getElementById(q.id); return el?el.value:"";
+}
+function updateProgress(){
+  const done = Q.filter(q=>answerOf(q).trim()!=="").length;
+  $("#pfill").style.width = (done/Q.length*100)+"%";
+  $("#ptxt").textContent = `${done} / ${Q.length} beantwortet`;
+}
+
+/* ===================== AUDIO (Web Speech) ===================== */
+let itVoices = [];
+function loadVoices(){ if(!("speechSynthesis" in window)) return; itVoices = speechSynthesis.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith("it")); }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+let playToken = 0;
+function showNoAudio(di, msg){
+  const el = document.querySelectorAll(".noaudio")[di] || document.querySelector(".noaudio");
+  if(el){ el.textContent = msg; el.style.display = "inline"; }
+}
+function playDialog(di){
+  const sec = SECTIONS.find(s=>s.dialogs); const d = sec.dialogs[di];
+  if(!("speechSynthesis" in window)){ showNoAudio(di,"Dein Browser kann keine Sprachausgabe. Bitte Chrome, Safari oder Edge nutzen, oder unten den Text lesen."); return; }
+  const synth = window.speechSynthesis;
+  const token = ++playToken;
+  // Nur abbrechen, wenn wirklich etwas läuft (cancel direkt vor speak blockiert manche Browser)
+  if(synth.speaking || synth.pending) synth.cancel();
+  loadVoices();
+  if(!itVoices.length) showNoAudio(di,"Hinweis: Keine italienische Stimme gefunden. Falls nichts zu hören ist, in den Systemeinstellungen eine italienische Stimme installieren.");
+  document.querySelectorAll(".eq").forEach(e=>e.classList.remove("on"));
+  const rate = parseFloat(document.querySelector(`[data-rate="${di}"]`).value);
+  const eq = document.getElementById("eq_"+di); eq.classList.add("on");
+  let i = 0;
+  const next = ()=>{
+    if(token !== playToken) return;
+    if(i >= d.lines.length){ eq.classList.remove("on"); return; }
+    const l = d.lines[i++];
+    const u = new SpeechSynthesisUtterance(l[1]);
+    u.lang = "it-IT"; u.rate = rate; u.volume = 1;
+    if(itVoices.length){ u.voice = itVoices[(l[0]==="M"?0:1) % itVoices.length]; }
+    u.pitch = l[0]==="M" ? 0.85 : 1.2;
+    u.onend = ()=>setTimeout(next, 300);
+    u.onerror = e=>{ if(e.error!=="interrupted" && e.error!=="canceled"){ eq.classList.remove("on"); showNoAudio(di,"Audio blockiert ("+e.error+"). Bitte die Seite direkt im Browser öffnen oder den Text lesen."); } };
+    synth.speak(u);
+    synth.resume(); // Chrome Workaround
+  };
+  next(); // erste Ausgabe direkt im Klick (wichtig für iPhone/iPad)
+}
+document.addEventListener("click", e=>{
+  const p = e.target.closest("[data-play]"); if(p){ playDialog(+p.dataset.play); }
+  const t = e.target.closest("[data-text]"); if(t){ document.getElementById("tr_"+t.dataset.text).classList.toggle("show"); }
+  if(e.target.closest("[data-stop]") && "speechSynthesis" in window){ speechSynthesis.cancel(); document.querySelectorAll(".eq").forEach(x=>x.classList.remove("on")); }
+});
+
+/* ===================== AUSWERTUNG ===================== */
+function grade(){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  let total=0, correct=0; const per={};
+  Q.forEach(q=>{
+    const ans = answerOf(q);
+    const accepted = Array.isArray(q.item.a) ? q.item.a : [q.item.a];
+    const ok = ans.trim()!=="" && accepted.some(a=>norm(a)===norm(ans));
+    total++; if(ok) correct++;
+    per[q.sec] = per[q.sec] || {c:0,t:0}; per[q.sec].t++; if(ok) per[q.sec].c++;
+    const box = document.querySelector(`.q[data-id="${q.id}"]`);
+    const fb = box.querySelector(".fb");
+    if(q.item.t==="mc"){
+      box.querySelectorAll(".opt").forEach(o=>{
+        const v = o.querySelector("input").value; o.classList.remove("right","wrong");
+        if(norm(v)===norm(q.item.a)) o.classList.add("right");
+        else if(o.querySelector("input").checked) o.classList.add("wrong");
+        o.querySelector("input").disabled = true;
+      });
+    } else {
+      const el = document.getElementById(q.id); el.classList.remove("right","wrong"); el.classList.add(ok?"right":"wrong"); el.disabled = true;
+    }
+    fb.className = "fb show " + (ok?"ok":"no");
+    fb.textContent = ok ? ["Bravissimo! ✔","Perfetto! ✔","Esatto! ✔","Che campione! ✔"][Math.floor(Math.random()*4)]
+                        : `Richtig wäre: ${accepted[0]}`;
+  });
+  document.querySelectorAll(".transcript").forEach(t=>t.classList.add("show"));
+  const pct = correct/total*100;
+  let g, v;
+  if(pct>=92){g=1;v="Eccellente! Sei un vero italiano! 🇮🇹";}
+  else if(pct>=81){g=2;v="Molto bene! Quasi un nonno di Napoli 👌";}
+  else if(pct>=67){g=3;v="Bene! La salsiccia è quasi cotta 🌭";}
+  else if(pct>=50){g=4;v="Sufficiente. Mamma mia, ma ce la fai! 💪";}
+  else if(pct>=30){g=5;v="Mah… ancora un po' di pratica 🤌";}
+  else {g=6;v="Aiuto! Torniamo alla lezione uno 😅";}
+  $("#gradeNum").textContent = g;
+  $("#gradeNum").className = "grade" + (g<=2?" good":"");
+  $("#verdict").textContent = v;
+  $("#points").innerHTML = `<b>${correct}</b> von <b>${total}</b> Punkten · ${Math.round(pct)} %`;
+  $("#breakdown").innerHTML = SECTIONS.map(s=>per[s.id]?`<div>${s.title}<b>${per[s.id].c} / ${per[s.id].t}</b></div>`:"").join("");
+  const coupon = $("#coupon");
+  if(g<=2){
+    coupon.classList.add("show");
+    const d = new Date();
+    $("#code").textContent = `GLÜHWEIN-${d.getDate()}${d.getMonth()+1}-${String(correct).padStart(2,"0")}${total}`;
+    confetti();
+  } else coupon.classList.remove("show");
+  $("#submitBtn").style.display = "none";
+  const r = $("#result"); r.classList.add("show"); r.scrollIntoView({behavior:"smooth",block:"center"});
+  graded = true;
+}
+$("#submitBtn").addEventListener("click", ()=>{
+  const open = Q.filter(q=>answerOf(q).trim()==="").length;
+  if(open>0 && !confirmOpen(open)) return;
+  grade();
+});
+function confirmOpen(n){
+  const b = $("#submitBtn");
+  if(b.dataset.warned==="1") return true;
+  b.dataset.warned="1"; b.textContent = `Noch ${n} offen! Trotzdem abgeben? ✋`;
+  return false;
+}
+$("#reviewBtn").addEventListener("click", ()=>$("#sec_mc").scrollIntoView({behavior:"smooth"}));
+$("#againBtn").addEventListener("click", ()=>{
+  $("#result").classList.remove("show"); const b=$("#submitBtn"); b.style.display=""; b.dataset.warned=""; b.textContent="Consegna l'esame! ✋";
+  render(); window.scrollTo({top:0,behavior:"smooth"}); graded=false;
+});
+
+/* ===================== KONFETTI ===================== */
+function confetti(){
+  const c = $("#confetti"), x = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#138a4a","#ffffff","#e2382b","#ffc617","#b9312b"];
+  const ps = Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6,s:Math.random()<.25}));
+  let f=0;
+  (function tick(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);
+      if(p.s){x.font="20px serif";x.fillText("🍷",0,0);} else {x.fillStyle=p.c;x.strokeStyle="#1d1a17";x.lineWidth=.5;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.strokeRect(-p.r/2,-p.r/2,p.r,p.r*1.6);}
+      x.restore();});
+    if(++f<260) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+render();
+</script>
+</body>
+</html>
